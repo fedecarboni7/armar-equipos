@@ -15,6 +15,32 @@
     animation: slideInUp 0.5s ease-out;
 }
 
+.navbar > #install-button {
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    height: 40px;
+    margin-right: 8px;
+    padding: 0 14px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.3);
+    font-size: 13px;
+}
+
+.navbar > #install-button:focus-visible {
+    outline: 3px solid rgba(34, 197, 94, 0.45);
+    outline-offset: 3px;
+}
+
+.navbar > #install-button:hover {
+    background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+    box-shadow: 0 6px 16px rgba(21, 128, 61, 0.4);
+}
+
 .install-app-btn:hover,
 #install-button:hover {
     transform: translateY(-2px);
@@ -61,5 +87,33 @@
     #install-button {
         padding: 8px 10px;
         font-size: 13px;
+    }
+
+    .navbar > #install-button {
+        position: absolute;
+        right: 68px;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+    }
+
+    .navbar > .club-selector-navbar {
+        max-width: calc(100% - 180px);
+    }
+
+    .navbar .current-context {
+        max-width: 100%;
+    }
+
+    .navbar .club-dropdown {
+        width: calc(100vw - 250px);
+        min-width: 64px;
+        max-width: 140px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar > #install-button span {
+        display: none;
     }
 }
