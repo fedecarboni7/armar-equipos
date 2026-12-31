@@ -1,28 +1,117 @@
 # Armar Equipos
 
-Este proyecto tiene como objetivo proporcionar una aplicación web que ayude a optimizar la composición de equipos de fútbol para obtener partidos más competitivos y parejos.
+Aplicación web para registrar jugadores, administrar clubes y partidos, y formar equipos de fútbol más parejos según las habilidades de cada jugador.
 
 ## Funcionalidades
 
-* **Creación de jugadores:** La aplicación te permite crear los perfiles de jugadores puntuando cada una de sus habilidades específicas, y guardarlos para futuros partidos.
-* **Composición de Equipos:** El algoritmo analizará perfiles individuales y sugerirá combinaciones óptimas de equipos basadas en sus habilidades.
-* **Emparejamiento de Habilidades:** Identificará y emparejará a individuos con habilidades complementarias para mejorar el rendimiento del equipo.
-* **Visualización de Habilidades del Equipo:** Proporciona una visualización en una tabla de habilidades y un gráfico de radar comparando las habilidades de los equipos sugeridos, permitiendo una evaluación rápida de las fortalezas y debilidades del equipo.
+- **Creación de jugadores:** permite crear perfiles con puntuaciones de habilidades y fotos para futuros partidos.
+- **Composición de equipos:** analiza los perfiles individuales y sugiere combinaciones óptimas basadas en sus habilidades.
+- **Emparejamiento de habilidades:** identifica jugadores con habilidades complementarias para mejorar el rendimiento de los equipos.
+- **Visualización de habilidades:** muestra una tabla y gráficos de radar para comparar las fortalezas y debilidades de los equipos sugeridos.
+- **Clubes:** permite crear clubes, organizar a sus jugadores y gestionar miembros e invitaciones con distintos roles.
+- **Partidos:** permite registrar partidos, jugadores participantes, resultados, goles, asistencias y notas.
 
 ## Beneficios
 
-* **Mejora del Rendimiento del Equipo:** Al optimizar la composición del equipo, la herramienta puede mejorar el rendimiento y la productividad general del equipo.
-* **Mayor Eficiencia:** Puede ahorrar tiempo y esfuerzo al automatizar el proceso de selección de equipos.
-* **Selección Justa y Objetiva:** La herramienta utilizará análisis basados en datos para asegurar una selección de equipos justa y objetiva.
-* **Colaboración Mejorada:** Puede fomentar una mejor colaboración entre los miembros del equipo al identificar individuos con habilidades complementarias.
+- **Mejora el rendimiento del equipo:** optimiza la composición para formar grupos más balanceados y competitivos.
+- **Mayor eficiencia:** automatiza la selección de equipos y reduce el tiempo necesario para organizar un partido.
+- **Selección justa y objetiva:** usa las habilidades cargadas y los perfiles de los jugadores como base para comparar combinaciones.
+- **Colaboración mejorada:** permite compartir clubes, recibir integrantes y considerar habilidades complementarias.
+- **Análisis rápido:** facilita comparar visualmente las fortalezas y debilidades de los equipos antes y después de armarlos.
 
-## Uso
+## Tecnologías
 
-La herramienta puede ser utilizada por cualquier persona responsable de formar equipos y que tenga un conocimiento mínimo de las habilidades de los jugadores.
+- Python 3.12 y FastAPI.
+- SQLAlchemy síncrono y PostgreSQL.
+- Alembic para migraciones de base de datos.
+- Pydantic, Jinja2, PyJWT y sesiones con Itsdangerous.
+- HTML, CSS y JavaScript vanilla sin proceso de build.
+- Gateway opcional en Node.js 20+ con Express.
+- Dependencias Python administradas con `uv`.
+
+## Requisitos
+
+- Python 3.12.
+- `uv`.
+- PostgreSQL.
+- Node.js 20+ solo si se ejecuta el gateway.
+
+## Configuración local
+
+1. Instalá las dependencias:
+
+```bash
+uv sync --group dev
+```
+
+2. Configurá `DATABASE_URL` y `SECRET_KEY` en un archivo `.env` o en el entorno:
+
+```dotenv
+DATABASE_URL=postgresql+psycopg://usuario:contraseña@localhost:5432/armar_equipos
+SECRET_KEY=una-clave-segura
+FRONTEND_URL=http://localhost:8000
+ENVIRONMENT=local
+```
+
+Las integraciones opcionales usan variables como `GROQ_API_KEY`, `GROQ_MODEL`, `BREVO_API_KEY`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, las variables `R2_*`, `SENTRY_DSN` y `CRON_SECRET_TOKEN`.
+
+3. Aplicá las migraciones:
+
+```bash
+uv run alembic upgrade head
+```
+
+4. Iniciá la aplicación:
+
+```bash
+uv run uvicorn app.main:app --reload
+```
+
+La aplicación estará disponible en `http://localhost:8000`.
+
+## Gateway opcional
+
+El gateway de Express redirige los hosts externos al dominio canónico y funciona como proxy hacia el backend.
+
+```bash
+cd gateway
+pnpm install
+BACKEND_URL=http://localhost:8000 pnpm start
+```
+
+## Pruebas y calidad
+
+Las pruebas requieren PostgreSQL y `DATABASE_URL`.
+
+```bash
+uv run alembic upgrade head
+uv run ruff format --check .
+uv run ruff check .
+uv run pytest -v -m "not brevo"
+```
+
+Para ejecutar también las pruebas marcadas como `brevo`:
+
+```bash
+uv run pytest -v
+```
+
+Las pruebas del gateway se ejecutan con Node.js:
+
+```bash
+cd gateway
+pnpm test
+```
+
+## Despliegue
+
+El backend incluye un `Dockerfile` basado en Python 3.12. Al iniciar el contenedor aplica las migraciones de Alembic y levanta Uvicorn en el puerto `8080`.
+
+Más detalles sobre el modelo de datos están disponibles en [DATABASE.md](DATABASE.md) y la estructura completa del repositorio en [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md).
 
 ## Contribuir
 
-Las contribuciones a este proyecto son bienvenidas. Por favor, consultá las [Guías de Contribución](CONTRIBUTING.md) para más información.
+Las contribuciones son bienvenidas. Consultá las [Guías de Contribución](CONTRIBUTING.md) antes de enviar cambios.
 
 ## Licencia
 

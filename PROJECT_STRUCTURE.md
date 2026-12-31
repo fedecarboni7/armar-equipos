@@ -1,14 +1,14 @@
 # Estructura del Proyecto
 
-Última actualización: 2026-09-15
+Última actualización: 2026-12-31
 
 ```
 /
 ├── app/                        # Código principal de la aplicación FastAPI
 │   ├── config/                 # Configuración: settings, logging, OAuth, LLM
 │   ├── db/                     # Modelos SQLAlchemy, schemas y conexión a base de datos
-│   ├── routes/                 # Endpoints FastAPI organizados por recurso
-│   ├── utils/                  # Utilidades: auth, CRUD, AI, email, validación, R2
+│   ├── routes/                 # auth, clubs, jugadores, partidos, admin y páginas públicas
+│   ├── utils/                  # Auth, CRUD, AI, analytics, email, tiempo, validación y R2
 │   └── main.py                 # Punto de entrada de la aplicación FastAPI
 │
 ├── alembic/                    # Migraciones de base de datos
